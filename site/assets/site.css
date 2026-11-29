@@ -85,7 +85,7 @@ nav a:hover, .card-link:hover { color: var(--lime); }
 .wallet-row { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 4px 20px; padding-block: 9px; border-bottom: 1px solid var(--line); }
 .wallet-network { font-weight: 550; }
 .wallet-row code { font-size: 14px; overflow-wrap: anywhere; user-select: all; }
-.wallet-copy { min-width: 108px; min-height: 44px; padding: 6px 12px; background: transparent; border: 1px solid var(--control-line); border-radius: 6px; color: var(--ink); font-size: 14px; }
+.wallet-copy { inline-size: 8.5em; min-height: 44px; padding: 6px 12px; background: transparent; border: 1px solid var(--control-line); border-radius: 6px; color: var(--ink); font-size: 14px; }
 .wallet-copy:hover, .wallet-copy:focus-visible { border-color: var(--lime); color: var(--lime); }
 .wallet-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .copy-error .wallet-status { position: static; width: auto; height: auto; clip-path: none; grid-column: 1 / -1; font-size: 14px; color: var(--muted); }

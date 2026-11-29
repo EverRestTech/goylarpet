@@ -216,8 +216,10 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
         assert.equal(await row.locator('code').innerText(), expected);
         const button = row.getByRole('button', { name: 'Copy address for ' + token + ' on ' + network });
         assert.equal(await button.getAttribute('title'), 'Send only ' + token + ' on ' + network + ' to this address');
+        const originalWidth = (await button.boundingBox()).width;
         await button.click();
         await row.getByText('Copied', { exact: true }).waitFor();
+        assert.equal((await button.boundingBox()).width, originalWidth);
         assert.equal(await list.getByText('Copied', { exact: true }).count(), 1);
         assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
       }
