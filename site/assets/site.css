@@ -78,7 +78,6 @@ nav a:hover, .card-link:hover { color: var(--lime); }
 .support-section > .shell { padding-block: clamp(34px, 4vw, 56px); }
 .detail-row h2, .support-heading h2, .walkthrough h2 { font-weight: 500; letter-spacing: -.04em; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.04; }
 .support-heading p { max-width: 65ch; margin-top: 12px; color: var(--muted); }
-.support-heading p a { color: var(--ink); text-decoration: underline; text-underline-offset: .15em; }
 #no-address, .support-section noscript { display: block; margin-top: 1rem; color: var(--muted); }
 .wallet-group { margin-top: clamp(24px, 4vw, 40px); }
 .wallet-group h3 { display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 1.2; }
