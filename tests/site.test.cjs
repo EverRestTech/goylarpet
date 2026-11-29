@@ -208,7 +208,7 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
     for (const [token, networks] of Object.entries(expectedNetworks)) {
       const group = groups.filter({ has: page.getByRole('heading', { name: token, exact: true }) });
       assert.equal(await group.locator('img').getAttribute('src'), '/assets/tokens/' + token.toLowerCase() + '.png');
-      assert.deepEqual(await group.locator('.wallet-network b').allTextContents(), networks);
+      assert.deepEqual(await group.locator('.wallet-network').allTextContents(), networks);
       for (const [i, network] of networks.entries()) {
         const row = group.getByRole('listitem').nth(i);
         const expected = 'TEST ONLY / ' + index++;

@@ -37,8 +37,7 @@ for (const token of new Set(available.map(pair => pair.token))) {
 
   for (const pair of available.filter(pair => pair.token === token)) {
     const row = rowTemplate.content.firstElementChild.cloneNode(true);
-    row.querySelector('b').textContent = pair.network;
-    if (pair.asset !== token) row.querySelector('small').textContent = pair.asset;
+    row.querySelector('.wallet-network').textContent = pair.network;
     row.querySelector('code').textContent = pair.address;
     const button = row.querySelector('button');
     button.setAttribute('aria-label', 'Copy address for ' + token + ' on ' + pair.network);
