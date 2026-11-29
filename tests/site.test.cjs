@@ -135,7 +135,7 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
     const afterCaption = after.locator('.portfolio-comparison figcaption');
     assert.equal(await beforeCaption.innerText(), 'I was broke');
     assert.equal(await afterCaption.innerText(), 'Now I’m the richest larper alive');
-    assert.equal(await after.locator('.all-time figcaption').innerText(), 'Suck it, bitches');
+    assert.equal(await after.locator('.all-time figcaption').count(), 0);
     assert.doesNotMatch(await page.locator('#before-and-after').innerText(), /All-time P&L|PARODY · NO REAL MONEY/);
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 844 });
