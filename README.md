@@ -4,7 +4,7 @@ goylarpet is a free parody extension for Polymarket in desktop Chrome. Enter an 
 
 ## Release status
 
-Version 0.5.1 is a release candidate. Chrome Web Store submission is pending. Browser tests exercise the action popup, localized portfolios and the first frames of a chart or page transition. Verification against the signed-in portfolio is pending. The [installation page](https://goylarpet.pages.dev/download/) shows the current store status and will link to the approved listing.
+Version 0.5.2 is a release candidate. Chrome Web Store submission is pending. Browser tests exercise the action popup, localized portfolios and the first frames of a chart or page transition. Verification against the signed-in portfolio is pending. The [installation page](https://goylarpet.pages.dev/download/) shows the current store status and will link to the approved listing.
 
 ## Run locally
 
@@ -68,7 +68,7 @@ Closing Chrome clears session storage. The extension has no host permissions, ex
 python3 scripts/package.py
 ```
 
-This builds a reproducible `dist/goylarpet-<version>.zip` with `manifest.json` at the root. The ZIP is for the store dashboard. Build output is ignored by Git and sits outside the Pages directory. [Listing copy and reviewer notes](store/listing.md) accompany the [store screenshot](store/screenshot-01.png).
+This builds a reproducible `dist/goylarpet-<version>.zip` with `manifest.json` at the root for the store dashboard. Build output is ignored by Git and sits outside the Pages directory. The [submission guide in Russian](store/submission-ru.md) maps the three screenshots and both promotional images to the dashboard fields. The [English listing, privacy disclosures and reviewer instructions](store/listing.md) are ready to copy.
 
 Cloudflare Pages publishes the static files in `site/` to [goylarpet.pages.dev](https://goylarpet.pages.dev/) when changes reach `main` in `EverRestTech/goylarpet`. The project uses the repository root and has no build command. [Cloudflare GitHub integration](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/)
 

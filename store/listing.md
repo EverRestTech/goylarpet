@@ -1,53 +1,70 @@
-# goylarpet
+# goylarpet · Chrome Web Store
 
-## Chrome Web Store listing draft
+## Store listing
 
-**Name**  
-goylarpet
+**Name and short description** come from the uploaded manifest.
 
-**Summary**  
-A free Polymarket parody. Add an amount to Portfolio, Cash or any Profit/Loss period in one Chrome tab.
+> goylarpet
 
-**Description**
+> Add signed amounts to Portfolio, Cash and each period’s profit or loss in one Polymarket tab with this free local parody for Chrome
 
-PARODY · NO REAL MONEY
+**Description** — copy the four paragraphs below.
 
-goylarpet gives your Polymarket portfolio a fictional balance in one desktop Chrome tab. Open your portfolio, click the extension and enter the amount to add to Portfolio, Cash or any of the six Profit/Loss periods. A negative entry subtracts from that field.
+goylarpet is a free parody extension for desktop Chrome. Add a pretend amount to the Portfolio, Cash or Profit/Loss you see on Polymarket. All adjustments happen on your device. Your real account, orders and funds stay untouched.
 
-If your portfolio is worth $100 and you enter 900, you see $1,000. When the site’s balance drops to $85, you see $985 in that tab.
+Open your Polymarket portfolio, click goylarpet, enter an amount and select “Enable in this tab”. Add $900 to a $100 balance and the tab shows $1,000. If the real balance drops to $85, the display updates to $985.
 
-If your real Year to date result is −$24.18, entering 200 shows $175.82. A further $1 loss brings it to $174.82. Reload the page, browse Polymarket, or switch tabs and return. Your adjustments keep following the latest figures in the enabled tab. Select Disable to restore the real figures. All features are free.
+Set a separate adjustment for 1 day, 1 week, 1 month, 1 year, year to date or all time. You can also enter negative amounts. If your real year-to-date result is −$24.18, adding $200 displays $175.82.
 
-goylarpet is an independent parody. It has no affiliation with Polymarket. It cannot execute trades, change an account balance or transfer money.
+Reload the page, follow a link within Polymarket or switch tabs and come back. The same adjustments still apply in the tab you enabled. Select “Disable” to see the latest site values again. goylarpet is independent of Polymarket.
 
-**Category and language**  
-Just for Fun. The listing and extension interface are in English. The extension reads translated portfolio labels, amounts and time ranges on supported pages. [Store category guidance](https://developer.chrome.com/docs/webstore/best-practices)
+| Dashboard field | Value |
+| --- | --- |
+| Category | Just for Fun |
+| Language | English |
+| Homepage URL | https://goylarpet.pages.dev/ |
+| Support URL | https://github.com/EverRestTech/goylarpet/issues |
+| Privacy policy URL | https://goylarpet.pages.dev/privacy/ |
 
-**Website and privacy fields**  
-Use https://goylarpet.pages.dev/ for the homepage, https://goylarpet.pages.dev/privacy/ for privacy and https://github.com/EverRestTech/goylarpet/issues for user questions.
+## Privacy practices
 
-## Privacy disclosure and single purpose
+**Single purpose**
 
-The extension’s sole purpose is to display fictional USD balances and portfolio profit or loss on supported Polymarket pages at the user’s request. It adds each field’s signed adjustment to the current visible site amount and writes the result to existing text nodes.
+Display fictional Portfolio, Cash and Profit/Loss amounts in a Polymarket tab by adding the user’s chosen adjustments to the values shown on that page.
 
-- **activeTab** grants temporary access when the user invokes the extension. The popup checks the Polymarket HTTPS origin before running the bundled code.
-- **scripting** runs that code in the current top-level document. It discovers balance displays, observes site updates and restores the latest source text on Disable.
-- **storage** retains the adjustments for Portfolio, Cash and each P&L period locally. Session storage keeps a tab’s active configuration between documents until the mode ends.
+**activeTab justification**
 
-On reloads and same-tab navigation within Polymarket, the outgoing document passes the selected field names and a browser-generated history entry ID through the tab's Polymarket session storage. The next document consumes this hint to cover those fields as they appear. Amounts and offsets stay in Chrome extension storage.
+Clicking goylarpet grants temporary access to the current tab. The extension checks that the page is on https://polymarket.com before reading the displayed figures. Each tab is enabled separately.
 
-The extension handles visible financial balance text locally. It transmits no user data and contains no remote executable code, analytics or advertising. Credentials, wallet keys, payment details and order controls are outside its scope.
+**scripting justification**
 
-## Reviewer instructions
+Runs the packaged reader and formatter in the enabled tab. They locate labeled amounts, update the display when Polymarket changes a value, resume on same-site navigation and restore the latest site values on Disable.
 
-1. In desktop Chrome, open an authorized Polymarket session with visible balances on the portfolio page and invoke goylarpet. The popup initially shows **Off**.
-2. Enter 900 for Portfolio and −5 for Cash. Enter a negative value for the selected Profit/Loss period and a positive value for another. Select **Enable in this tab**. Portfolio should increase by $900 and Cash should decrease by $5 from their respective site values.
-3. Close the popup and switch between the two periods. Check that each headline equals the site's original total plus the entry for that period. Move the pointer off the plot to read the current total, then explore historical points. The headline should hold its last confirmed total until the period’s actual total changes.
-4. Follow another Polymarket link in this tab, then reload. Supported balances still show their current site values plus the same adjustments. Open Polymarket in a second tab. It starts with the mode off. Return to the first tab and confirm that it is still on.
-5. Select **Disable** in the first tab. The latest site values return immediately. Reload again and confirm that the mode stays off.
-6. Run `npm test` from the source checkout to exercise gains, losses, locale changes and DOM replacements on synthetic pages.
+**storage justification**
 
-The 1280 × 800 listing image shows the enabled popup with synthetic adjustment amounts, the Support the author link and the parody disclosure. A 440 × 280 promotional tile carries the same disclosure. The 128 × 128 store icon is included in the ZIP. [Chrome Web Store image guidance](https://developer.chrome.com/docs/webstore/images)
+Stores the last entered adjustments in the local Chrome profile. Chrome session storage keeps the enabled tab’s configuration through reloads and same-site navigation. Disabling the mode, closing the tab or leaving Polymarket ends that tab’s session.
+
+**Remote code** — select **No**. If the dashboard offers an explanation field, use this text.
+
+All executable code is included in the uploaded extension. The extension does not download or execute remote scripts or WebAssembly.
+
+**Data usage** — select the following categories for the local data the extension handles.
+
+| Dashboard category | What the extension uses |
+| --- | --- |
+| Financial and payment information | The visible USD balances, profit or loss and adjustments entered by the user |
+| Website content | Labels, time ranges and amount text on the Polymarket page |
+| User activity | Chart range selections and pointer position over the chart to distinguish the period total from a hovered historical value |
+
+Processing takes place on the device. The extension checks the active page’s origin and retains no browsing history or interaction log. It does not transmit user data. A reload briefly passes selected field names and a browser-generated navigation entry identifier through the tab’s Polymarket session storage so the incoming document can resume. Chrome removes the locally saved adjustments on uninstall.
+
+## Test instructions
+
+Copy the following two paragraphs to the reviewer’s instructions field.
+
+Open a Polymarket portfolio with visible balances in desktop Chrome. Click goylarpet, enter 900 for Portfolio and select “Enable in this tab”. The displayed portfolio increases by $900. Reload and it stays adjusted. A second tab has its own on/off state. Select “Disable” to restore the site’s latest value. A video walkthrough is at https://goylarpet.pages.dev/#walkthrough
+
+For an interactive test without a Polymarket account, wallet or funds, download the source at https://github.com/EverRestTech/goylarpet and use Node.js 22 or later. In the project directory run “npm ci”, “npx playwright-core install chromium” and “npm run demo”. An isolated Chrome window opens a synthetic $100 portfolio. Enable a $900 Portfolio adjustment, then click “Simulate −$15”. The display changes from $1,000 to $985. Disable shows $85.
 
 ## Launch copy for X
 
@@ -57,4 +74,4 @@ A free Polymarket parody for Chrome. Add $900 to a $100 portfolio and watch your
 
 PARODY · NO REAL MONEY
 
-Use the published installation page with [the share image](../site/assets/share.png) once the store listing is live.
+Use the published installation page with [the share image](https://goylarpet.pages.dev/assets/share.png) once the store listing is live.
