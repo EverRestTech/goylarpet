@@ -84,23 +84,27 @@
         poster="/assets/video/demo-poster.jpg" src="/assets/video/demo.mp4"
         aria-label="Watch goylarpet adjust a Polymarket portfolio and its profit and loss"></video>
     </section>
-    <section class="support-section" id="support" aria-labelledby="support-title"><div class="shell support-grid">
+    <section class="support-section" id="support" aria-labelledby="support-title"><div class="shell">
       <div class="support-heading"><h2 id="support-title">Support the author</h2>
         <p>goylarpet is completely free, and we appreciate every donation</p>
       </div>
-      <div class="support-panel">
-        <noscript>Enable JavaScript to select a token and see its receiving address</noscript>
-        <div id="no-address" hidden>
-          <div class="coins" aria-hidden="true"><img src="/assets/tokens/usdt.png" alt=""><img src="/assets/tokens/usdc.png" alt=""><img src="/assets/tokens/btc.png" alt=""><img src="/assets/tokens/eth.png" alt=""></div>
-          <p>Wallet addresses coming soon</p>
-        </div>
-        <div id="donations" hidden>
-          <div class="selectors"><label>Token<select id="token"></select></label><label>Network<select id="network"></select></label></div>
-          <div class="pair-heading"><img id="token-logo" width="32" height="32" alt=""><h3 id="pair"></h3></div><code id="address"></code>
-          <p id="send-note"></p><button id="copy" class="button lime" type="button">Copy address</button>
-          <span id="copy-status" role="status"></span>
-        </div>
-      </div>
+      <noscript>Enable JavaScript to view the wallet addresses</noscript>
+      <p id="no-address" hidden>Wallet addresses coming soon</p>
+      <div id="donations"></div>
+      <template id="wallet-group">
+        <section class="wallet-group">
+          <h3><img width="28" height="28" alt=""><span></span></h3>
+          <ul></ul>
+        </section>
+      </template>
+      <template id="wallet-row">
+        <li class="wallet-row">
+          <div class="wallet-network"><b></b><small></small></div>
+          <code></code>
+          <button class="wallet-copy" type="button">Copy address</button>
+          <span class="wallet-status" role="status"></span>
+        </li>
+      </template>
     </div></section>
   </main>
   <footer class="foot"><div class="shell foot-row">

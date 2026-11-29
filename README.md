@@ -74,7 +74,7 @@ Cloudflare Pages publishes the static files in `site/` to [goylarpet.pages.dev](
 
 Set the approved public store listing in [the release links](site/assets/release.js) to point every Install link straight to Chrome Web Store. The same file accepts an official X profile. The homepage demo uses `site/assets/video/demo.mp4` (H.264) and `site/assets/video/demo-poster.jpg`. Update the static status on the download page after submission or a review decision. Chrome Web Store handles installs and updates.
 
-Only the author’s confirmed receiving addresses belong in [the pair list](site/assets/pairs.js). Each entry has an independent address and confirmation flag. The browser tests select and copy all ten pairs using deliberately non-payable test strings served in memory.
+Only the author’s confirmed receiving addresses belong in [the pair list](site/assets/pairs.js). Each entry has an independent address and confirmation flag. The site lists addresses by token with a copy button for each network. The browser tests check all ten buttons using deliberately non-payable test strings served in memory.
 
 The locally hosted token illustrations come from [Cryptocurrency Icons](https://github.com/spothq/cryptocurrency-icons) (CC0).
 

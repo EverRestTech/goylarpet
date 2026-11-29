@@ -177,9 +177,9 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
     await page.unroute('**/assets/release.js');
   });
 
-  await t.test('all ten token/network combinations copy the selected receiving address only', async () => {
+  await t.test('each confirmed network has a visible address and its own copy button under the support heading', async () => {
     // Serve obviously non-payable strings only in this isolated browser session.
-    // Distinct strings catch stale selections even when live pairs share a wallet address.
+    // Distinct strings catch incorrect row bindings even when live pairs share an address.
     const source = await fs.readFile(path.join(directory, 'assets/pairs.js'), 'utf8');
     const module = source.replace('export const pairs', 'const catalog') +
       '\nexport const pairs = catalog.map((p,i) => ({...p, address:"TEST ONLY / "+i, confirmed:true}));' +
@@ -192,23 +192,43 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
       USDT: ['TRON (TRC-20)', 'BNB Smart Chain (BEP-20)', 'Ethereum (ERC-20)', 'Solana'],
       USDC: ['Base', 'Polygon PoS', 'Solana'], BTC: ['Bitcoin mainnet'], ETH: ['Ethereum mainnet', 'Base']
     };
-    assert.deepEqual(await page.locator('#token option').allTextContents(), Object.keys(expectedNetworks));
+    const groups = page.locator('#donations .wallet-group');
+    assert.deepEqual(await groups.locator('h3').allTextContents(), Object.keys(expectedNetworks));
+    assert.equal(await page.locator('#support select, #support [role=combobox]').count(), 0);
+    const list = page.locator('#donations');
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      const header = await page.locator('.support-heading').boundingBox();
+      const wallets = await list.boundingBox();
+      assert.ok(header.y + header.height <= wallets.y);
+      assert.equal(header.x, wallets.x);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
     let index = 0;
     for (const [token, networks] of Object.entries(expectedNetworks)) {
-      await page.locator('#token').selectOption(token);
-      assert.equal(await page.locator('#token-logo').getAttribute('src'), '/assets/tokens/' + token.toLowerCase() + '.png');
-      assert.deepEqual(await page.locator('#network option').allTextContents(), networks);
-      for (const network of networks) {
-        await page.locator('#network').selectOption(network);
+      const group = groups.filter({ has: page.getByRole('heading', { name: token, exact: true }) });
+      assert.equal(await group.locator('img').getAttribute('src'), '/assets/tokens/' + token.toLowerCase() + '.png');
+      assert.deepEqual(await group.locator('.wallet-network b').allTextContents(), networks);
+      for (const [i, network] of networks.entries()) {
+        const row = group.getByRole('listitem').nth(i);
         const expected = 'TEST ONLY / ' + index++;
-        assert.equal(await page.locator('#address').textContent(), expected);
-        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), token + ' on ' + network);
-        assert.equal(await page.locator('#send-note').textContent(), 'Send only ' + token + ' on ' + network + ' to this address');
-        await page.locator('#copy').click();
-        await page.waitForFunction(() => document.querySelector('#copy-status').textContent === 'Copied');
+        assert.ok(await row.locator('code').isVisible());
+        assert.equal(await row.locator('code').innerText(), expected);
+        const button = row.getByRole('button', { name: 'Copy address for ' + token + ' on ' + network });
+        assert.equal(await button.getAttribute('title'), 'Send only ' + token + ' on ' + network + ' to this address');
+        await button.click();
+        await row.getByText('Copied', { exact: true }).waitFor();
+        assert.equal(await list.getByText('Copied', { exact: true }).count(), 1);
         assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
       }
     }
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async () => { throw new Error('Clipboard unavailable'); };
+    });
+    const first = list.getByRole('listitem').first();
+    await first.getByRole('button').press('Enter');
+    await first.getByText('Select the address in this row and copy it manually').waitFor();
+    assert.equal(await first.locator('code').innerText(), 'TEST ONLY / 0');
   });
   assert.deepEqual(errors, []);
   assert.deepEqual(missing, []);
