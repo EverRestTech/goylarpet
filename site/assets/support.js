@@ -37,6 +37,7 @@ if (available.length) {
     }
   });
   showNetworks();
-  document.querySelector('#no-address').hidden = true;
   document.querySelector('#donations').hidden = false;
+} else {
+  document.querySelector('#no-address').hidden = false;
 }

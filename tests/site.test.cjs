@@ -113,8 +113,8 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
     }));
     await page.getByRole('link', { name: 'Support the author' }).click();
     assert.equal(new URL(page.url()).hash, '#support');
-    assert.equal(await page.locator('#donations').isVisible(), false);
-    assert.equal(await page.locator('#no-address').isVisible(), true);
+    assert.equal(await page.locator('#donations').isVisible(), true);
+    assert.equal(await page.locator('#no-address').isVisible(), false);
     const install = page.getByRole('link', { name: 'Install', exact: true });
     assert.equal(await install.count(), 2);
     assert.deepEqual(await install.evaluateAll(links => links.map(a => a.getAttribute('href'))), ['/download/', '/download/']);
@@ -179,7 +179,7 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
 
   await t.test('all ten token/network combinations copy the selected receiving address only', async () => {
     // Serve obviously non-payable strings only in this isolated browser session.
-    // The site's static address list on disk stays empty.
+    // Distinct strings catch stale selections even when live pairs share a wallet address.
     const source = await fs.readFile(path.join(directory, 'assets/pairs.js'), 'utf8');
     const module = source.replace('export const pairs', 'const catalog') +
       '\nexport const pairs = catalog.map((p,i) => ({...p, address:"TEST ONLY / "+i, confirmed:true}));' +
