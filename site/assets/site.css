@@ -31,16 +31,15 @@ button { cursor: pointer; }
 .shell { width: min(1160px, 90%); margin-inline: auto; }
 .mast, .foot { background: var(--black); }
 .mast { border-bottom: 1px solid var(--line); }
-.bar, .foot-row, .brand, nav, .button { display: flex; align-items: center; }
+.bar, .foot-row, .brand, nav { display: flex; align-items: center; }
 .bar, .foot-row { justify-content: space-between; gap: 1rem; }
 .bar { min-height: 72px; }
 .brand { gap: 9px; font-size: 23px; line-height: 1; font-weight: 600; letter-spacing: -.04em; }
 .brand img { display: block; }
 nav { gap: clamp(14px, 2.5vw, 32px); font-size: 14px; }
 nav a:hover, .card-link:hover { color: var(--lime); }
-.nav-install, .button { display: inline-flex; width: fit-content; min-height: 42px; justify-content: center; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 6px; padding: 9px 18px; font-size: 15px; font-weight: 600; }
-.nav-install, .lime { background: var(--lime); color: var(--black); }
-.nav-install:hover, .lime:hover { background: var(--lime-hover); color: var(--black); }
+.nav-install { display: inline-flex; width: fit-content; min-height: 42px; justify-content: center; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 6px; padding: 9px 18px; font-size: 15px; font-weight: 600; background: var(--lime); color: var(--black); }
+.nav-install:hover { background: var(--lime-hover); color: var(--black); }
 .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(30px, 5vw, 70px); padding-block: clamp(36px, 4vw, 66px); }
 .hero h1 { color: var(--lime); font-size: clamp(64px, 8.3vw, 116px); font-weight: 550; letter-spacing: -.05em; line-height: .92; }
 .lead { margin-block: 24px; max-width: 32ch; font-size: clamp(20px, 2.1vw, 29px); line-height: 1.25; letter-spacing: -.025em; text-wrap: pretty; }
@@ -90,17 +89,10 @@ nav a:hover, .card-link:hover { color: var(--lime); }
 .foot { border-top: 1px solid var(--line); padding-block: 24px; }
 .foot .brand { font-size: 19px; }
 .foot nav { color: var(--muted); }
-.doc-page, .privacy { padding-block: clamp(44px, 7vw, 98px); }
-.doc-grid { display: grid; gap: 7%; grid-template-columns: 1fr 1fr; align-items: center; }
-.doc-intro h1, .prose h1 { font-size: clamp(40px, 5.6vw, 76px); line-height: 1.02; font-weight: 500; letter-spacing: -.045em; text-wrap: balance; }
-.doc-intro .button { margin-top: 24px; }
-.doc-card { padding: clamp(20px, 3vw, 38px); border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
-.doc-card h2, .prose h2 { font-size: 26px; font-weight: 550; letter-spacing: -.04em; }
-.install-steps { padding-left: 24px; }
-.install-steps li { padding-left: 4px; margin-block: 14px; }
-.install-steps li::marker { color: var(--lime); }
-.install-steps h3 { font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
-.install-steps p, .prose p, .permissions dd { color: var(--muted); }
+.privacy { padding-block: clamp(44px, 7vw, 98px); }
+.prose h1 { font-size: clamp(40px, 5.6vw, 76px); line-height: 1.02; font-weight: 500; letter-spacing: -.045em; text-wrap: balance; }
+.prose h2 { font-size: 26px; font-weight: 550; letter-spacing: -.04em; }
+.prose p, .permissions dd { color: var(--muted); }
 .card-link { display: inline-block; margin-top: 12px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .card-link span, .permissions dt { color: var(--lime); }
 .prose { max-width: 750px; }
@@ -116,7 +108,7 @@ nav a:hover, .card-link:hover { color: var(--lime); }
   .brand img { width: 24px; height: 24px; }
   .bar nav { font-size: 12px; gap: 12px; }
   .nav-install { min-height: 38px; font-size: 13px; padding: 7px 13px; }
-  .hero, .doc-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .detail-row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .portfolio-shot { aspect-ratio: 2.4; }
   .portfolio-shot img { width: 520%; margin: -48% 0 0 -87%; }

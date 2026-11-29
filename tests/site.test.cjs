@@ -34,7 +34,6 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
   page.on('pageerror', error => errors.push(error.message));
   const pages = {
     '/': { title: 'goylarpet — Polymarket Parody Portfolio', heading: 'goylarpet' },
-    '/download/': { title: 'Install goylarpet in Chrome', heading: 'Install goylarpet in Chrome' },
     '/privacy/': { title: 'Privacy and permissions — goylarpet', heading: 'Privacy and permissions' }
   };
 
@@ -64,7 +63,7 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
       }, [repository, repository + '/issues', installGuide]);
       assert.deepEqual(broken, []);
     }
-    assert.equal(descriptions.size, 3);
+    assert.equal(descriptions.size, Object.keys(pages).length);
     const seo = await page.evaluate(async () => {
       const robots = await (await fetch('/robots.txt')).text();
       const sitemap = await (await fetch('/sitemap.xml')).text();
@@ -151,14 +150,15 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
   });
 
   await t.test('all install buttons open the installation section of the GitHub README', async () => {
-    for (const [route, count] of [['/', 2], ['/download/', 2], ['/privacy/', 1]]) {
+    for (const route of Object.keys(pages)) {
       await page.goto(origin + route);
-      const links = page.getByRole('link', { name: /^Install(?: from GitHub)?$/ });
+      const links = page.getByRole('link', { name: /^Install(?:ation guide)?$/ });
       const destinations = await links.evaluateAll(anchors => anchors.map(a => a.href));
-      assert.deepEqual(destinations, Array(count).fill(installGuide));
-      if (route === '/download/') {
-        assert.match(await page.locator('.install-steps').innerText(), /Load unpacked/);
-      }
+      assert.deepEqual(destinations, [installGuide, installGuide]);
+    }
+    const redirects = (await fs.readFile(path.join(directory, '_redirects'), 'utf8')).split('\n');
+    for (const legacy of ['/download', '/download/', '/download/index.html']) {
+      assert.ok(redirects.includes(legacy + ' ' + installGuide + ' 301'));
     }
   });
 
