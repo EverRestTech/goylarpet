@@ -1,6 +1,12 @@
 # goylarpet · Chrome Web Store
 
-Archived material for the rejected Chrome Web Store submission. [Install the current version from GitHub](../README.md#install-in-google-chrome).
+Archived material for the rejected Chrome Web Store submission (version 0.5.2). [Install the current version from GitHub](../README.md#install-in-google-chrome).
+
+## Store images
+
+- [Store icon (128 × 128)](../extension/icons/128.png)
+- Screenshots (1280 × 800) — [settings](screenshot-01.png), [portfolio before and after](screenshot-02.png), [daily and all-time profit](screenshot-03.png)
+- Promotional tiles — [440 × 280](promo-440x280.png) and [1400 × 560](promo-1400x560.png)
 
 ## Store listing
 
