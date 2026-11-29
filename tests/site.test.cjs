@@ -6,6 +6,7 @@ const { browser } = require('./browser.cjs');
 
 const origin = 'https://goylarpet.pages.dev';
 const repository = 'https://github.com/EverRestTech/goylarpet';
+const installGuide = repository + '#install-in-google-chrome';
 const directory = path.resolve(__dirname, '../site');
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.png': 'image/png', '.svg': 'image/svg+xml',
   '.xml': 'application/xml', '.txt': 'text/plain', '.mp4': 'video/mp4', '.jpg': 'image/jpeg' };
@@ -33,7 +34,7 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
   page.on('pageerror', error => errors.push(error.message));
   const pages = {
     '/': { title: 'goylarpet — Polymarket Parody Portfolio', heading: 'goylarpet' },
-    '/download/': { title: 'Download goylarpet for Chrome', heading: 'Download goylarpet for Chrome' },
+    '/download/': { title: 'Install goylarpet in Chrome', heading: 'Install goylarpet in Chrome' },
     '/privacy/': { title: 'Privacy and permissions — goylarpet', heading: 'Privacy and permissions' }
   };
 
@@ -47,11 +48,11 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
       assert.equal(await page.locator('[rel=canonical]').getAttribute('href'), origin + route);
       descriptions.add(await page.locator('[name=description]').getAttribute('content'));
       assert.equal(await page.getByRole('link', { name: 'GitHub', exact: true }).getAttribute('href'), repository);
-      const broken = await page.locator('a[href],link[rel=icon],meta[property="og:image"]').evaluateAll(async (links, repository) => {
+      const broken = await page.locator('a[href],link[rel=icon],meta[property="og:image"]').evaluateAll(async (links, externalLinks) => {
         const broken = [];
         for (const link of links) {
           const url = new URL(link.href || link.content);
-          if (url.href === repository || url.href === repository + '/issues') continue;
+          if (externalLinks.includes(url.href)) continue;
           const response = await fetch(url);
           if (!response.ok) { broken.push(url.href); continue; }
           if (url.hash) {
@@ -60,7 +61,7 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
           }
         }
         return broken;
-      }, repository);
+      }, [repository, repository + '/issues', installGuide]);
       assert.deepEqual(broken, []);
     }
     assert.equal(descriptions.size, 3);
@@ -74,7 +75,7 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
     assert.deepEqual(seo.urls, Object.keys(pages).map(route => origin + route));
   });
 
-  await t.test('mobile layouts fit and the preview, donation link and store status are available', async () => {
+  await t.test('mobile layouts fit and the preview and donation link are available', async () => {
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       for (const route of Object.keys(pages)) {
@@ -115,15 +116,6 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
     assert.equal(new URL(page.url()).hash, '#support');
     assert.equal(await page.locator('#donations').isVisible(), true);
     assert.equal(await page.locator('#no-address').isVisible(), false);
-    const install = page.getByRole('link', { name: 'Install', exact: true });
-    assert.equal(await install.count(), 2);
-    assert.deepEqual(await install.evaluateAll(links => links.map(a => a.getAttribute('href'))), ['/download/', '/download/']);
-    await page.locator('.hero').getByRole('link', { name: 'Install', exact: true }).click();
-    assert.equal(new URL(page.url()).pathname, '/download/');
-    assert.equal(await page.locator('#store-link').isVisible(), false);
-    assert.equal(await page.locator('#store-link').getAttribute('href'), null);
-    assert.match(await page.locator('#store-status').textContent(), /listing pending/);
-    assert.equal(await page.locator('a[href$=".zip"]').count(), 0);
   });
 
   await t.test('Before and After sit above their screenshots and all-time profit stays on the right', async () => {
@@ -158,23 +150,16 @@ test('static site, release links, SEO and donation clipboard', { timeout: 45000 
     }
   });
 
-  await t.test('install links go directly to the listing when a public URL is configured', async () => {
-    const mock = 'https://chromewebstore.google.com/detail/test-only/' + 'a'.repeat(32);
-    const source = await fs.readFile(path.join(directory, 'assets/release.js'), 'utf8');
-    await page.route('**/assets/release.js', route => route.fulfill({
-      contentType: 'application/javascript',
-      body: source.replace('const listing = null;', 'const listing = ' + JSON.stringify(mock) + ';')
-    }));
-    for (const route of Object.keys(pages)) {
+  await t.test('all install buttons open the installation section of the GitHub README', async () => {
+    for (const [route, count] of [['/', 2], ['/download/', 2], ['/privacy/', 1]]) {
       await page.goto(origin + route);
-      const destinations = await page.locator('[data-install]').evaluateAll(links => links.map(link => link.href));
-      assert.ok(destinations.length && destinations.every(href => href === mock));
+      const links = page.getByRole('link', { name: /^Install(?: from GitHub)?$/ });
+      const destinations = await links.evaluateAll(anchors => anchors.map(a => a.href));
+      assert.deepEqual(destinations, Array(count).fill(installGuide));
       if (route === '/download/') {
-        assert.equal(await page.locator('#store-status').isVisible(), false);
-        assert.equal(await page.locator('#store-link').isVisible(), true);
+        assert.match(await page.locator('.install-steps').innerText(), /Load unpacked/);
       }
     }
-    await page.unroute('**/assets/release.js');
   });
 
   await t.test('each confirmed network has a visible address and its own copy button under the support heading', async () => {

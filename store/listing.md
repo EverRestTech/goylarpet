@@ -1,5 +1,7 @@
 # goylarpet · Chrome Web Store
 
+Archived material for the rejected Chrome Web Store submission. [Install the current version from GitHub](../README.md#install-in-google-chrome).
+
 ## Store listing
 
 **Name and short description** come from the uploaded manifest.

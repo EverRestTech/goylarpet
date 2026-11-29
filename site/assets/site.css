@@ -93,8 +93,7 @@ nav a:hover, .card-link:hover { color: var(--lime); }
 .doc-page, .privacy { padding-block: clamp(44px, 7vw, 98px); }
 .doc-grid { display: grid; gap: 7%; grid-template-columns: 1fr 1fr; align-items: center; }
 .doc-intro h1, .prose h1 { font-size: clamp(40px, 5.6vw, 76px); line-height: 1.02; font-weight: 500; letter-spacing: -.045em; text-wrap: balance; }
-.release-status { margin-block: 24px; display: flex; align-items: center; gap: 9px; color: var(--muted); }
-.release-status i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+.doc-intro .button { margin-top: 24px; }
 .doc-card { padding: clamp(20px, 3vw, 38px); border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
 .doc-card h2, .prose h2 { font-size: 26px; font-weight: 550; letter-spacing: -.04em; }
 .install-steps { padding-left: 24px; }
